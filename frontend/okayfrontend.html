@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripzzy AI | Premium Smart Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f5f7ff', 100: '#ebf0fe', 600: '#4361ee', 700: '#3a56d4' },
+                        safe: '#10b981', warning: '#f59e0b', danger: '#ef4444'
+                    },
+                    boxShadow: { 'glow': '0 0 20px -5px rgba(67, 97, 238, 0.3)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.8); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide { animation: slideIn 0.5s ease forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 custom-scrollbar">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-glow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight">Tripzzy<span class="text-brand-600 italic">AI</span></span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <a href="#destinations" class="hover:text-brand-600 transition-colors">Explore</a>
+                <a href="#temples" class="hover:text-brand-600 transition-colors">Spiritual</a>
+                <a href="#local" class="hover:text-brand-600 transition-colors">Local Guides</a>
+                <div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+                <button id="themeToggle" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dark:hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block text-yellow-400"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.pexels.com/photos/29318856/pexels-photo-29318856.jpeg" class="w-full h-full object-cover" alt="Travel Background">
+            <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full text-center lg:text-left">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight animate-slide">Your Smart <br><span class="text-brand-300">Travel Companion</span></h1>
+                <p class="text-lg md:text-xl text-white/90 mb-10 font-medium animate-slide" style="animation-delay: 100ms">Plan, Explore, and Travel with personalized AI assistance designed for every generation.</p>
+                
+                <div class="bg-white dark:bg-slate-900 p-3 rounded-3xl shadow-2xl flex flex-col lg:flex-row gap-2 animate-slide" style="animation-delay: 200ms">
+                    <div class="flex-1 flex items-center px-4 gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <input type="text" placeholder="Where to?" class="w-full py-4 bg-transparent outline-none font-medium">
+                    </div>
+                    <div class="lg:w-px lg:h-10 bg-slate-200 dark:bg-slate-800 self-center"></div>
+                    <div class="flex-1 flex items-center px-4 gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <input type="text" onfocus="(this.type='date')" placeholder="Dates" class="w-full py-4 bg-transparent outline-none font-medium">
+                    </div>
+                    <div class="lg:w-px lg:h-10 bg-slate-200 dark:bg-slate-800 self-center"></div>
+                    <div class="flex-1 flex items-center px-4 gap-3">
+                        <select class="w-full py-4 bg-transparent outline-none font-medium cursor-pointer">
+                            <option>Budget Range</option>
+                            <option>Backpacker (₹5k - ₹15k)</option>
+                            <option>Comfort (₹15k - ₹50k)</option>
+                            <option>Luxury (₹50k+)</option>
+                        </select>
+                    </div>
+                    <button class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-10 py-4 rounded-2xl transition-all shadow-glow active:scale-95">Explore</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-6">
+            <div class="flex flex-wrap items-center gap-4">
+                <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Smart Filters</span>
+                <select class="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-xl text-sm font-semibold outline-none border-none">
+                    <option>Travel Type: Friends</option>
+                    <option>Family</option>
+                    <option>Couple</option>
+                </select>
+                <select class="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-xl text-sm font-semibold outline-none border-none">
+                    <option>Women Safety: High</option>
+                    <option>Safety: Medium</option>
+                </select>
+                <select class="bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-xl text-sm font-semibold outline-none border-none">
+                    <option>Crowd: Low</option>
+                    <option>Crowd: Moderate</option>
+                </select>
+            </div>
+            
+            <div class="flex items-center gap-4 p-2 bg-brand-50 dark:bg-brand-900/20 rounded-2xl border border-brand-100 dark:border-brand-800">
+                <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 21h10"/><path d="M12 21V10"/><path d="M18 10a6 6 0 0 0-12 0"/><circle cx="12" cy="5" r="1"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold leading-none">Senior-Friendly Mode</p>
+                    <p class="text-[10px] text-slate-500 font-medium">Less walking & comfort tips</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer ml-2">
+                    <input type="checkbox" id="elderlyToggle" class="sr-only peer">
+                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex items-end justify-between mb-12">
+            <div>
+                <h2 class="text-4xl font-black tracking-tight mb-2">Smart Recommendations</h2>
+                <p class="text-slate-500 font-medium">AI-sorted destinations based on safety, crowd, and hygiene.</p>
+            </div>
+            <button class="text-brand-600 font-bold flex items-center gap-2 group">View All <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destinationGrid">
+            <div class="group rounded-[2.5rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                <div class="h-64 relative overflow-hidden">
+                    <img src="https://goa-tourism.org.in/images/places-to-visit/headers/vagator-beach-goa-entry-fee-timings-holidays-reviews-header.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Goa">
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">High Safety</span>
+                        <span class="bg-white/90 backdrop-blur text-slate-800 text-[10px] font-black px-3 py-1 rounded-full uppercase">Hygiene: 4.8/5</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold">Vagator, Goa</h3>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-yellow-100 text-yellow-700 text-[10px] font-bold">
+                            <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span> Moderate Crowd
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-8">Pristine beaches meets vibrant nightlife. Perfect for friends and young explorers.</p>
+                    <div class="flex gap-3">
+                        <button class="flex-1 py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl font-bold text-sm hover:bg-slate-200 transition-colors">Explore</button>
+                        <button onclick="openAIChat('Plan a 3-day trip to Goa')" class="flex-1 py-4 bg-brand-600 text-white rounded-2xl font-bold text-sm shadow-glow hover:bg-brand-700 transition-all">Plan with AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group rounded-[2.5rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                <div class="h-64 relative overflow-hidden">
+                    <img src="https://hblimg.mmtcdn.com/content/hubble/img/desttvimg/mmt/destination/t_trp/m_varanasi_tv_destination_img_5_l_906_1359.jpg?im=Resize=(750,399)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Varanasi">
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Med Safety</span>
+                        <span class="bg-white/90 backdrop-blur text-slate-800 text-[10px] font-black px-3 py-1 rounded-full uppercase">Hygiene: 4.2/5</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold">Varanasi, UP</h3>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-100 text-red-700 text-[10px] font-bold">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> High Crowd
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-8">The spiritual capital of India. Witness the ganga aarti and ancient traditions.</p>
+                    <div class="flex gap-3">
+                        <button class="flex-1 py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl font-bold text-sm hover:bg-slate-200 transition-colors">Explore</button>
+                        <button onclick="openAIChat('I want a spiritual trip to Varanasi')" class="flex-1 py-4 bg-brand-600 text-white rounded-2xl font-bold text-sm shadow-glow hover:bg-brand-700 transition-all">Plan with AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group rounded-[2.5rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+                <div class="h-64 relative overflow-hidden">
+                    <img src="https://c.ndtvimg.com/2025-05/tvo5sgd_manali_625x300_01_May_25.jpg?im=FaceCrop,algorithm=dnn,width=773,height=435" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Manali">
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">High Safety</span>
+                        <span class="bg-white/90 backdrop-blur text-slate-800 text-[10px] font-black px-3 py-1 rounded-full uppercase">Hygiene: 4.5/5</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold">Manali, HP</h3>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Low Crowd
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-8">Escape to the Himalayas. Snow peaks, hiking trails, and serene cafes.</p>
+                    <div class="flex gap-3">
+                        <button class="flex-1 py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl font-bold text-sm hover:bg-slate-200 transition-colors">Explore</button>
+                        <button onclick="openAIChat('Suggest adventure activities in Manali')" class="flex-1 py-4 bg-brand-600 text-white rounded-2xl font-bold text-sm shadow-glow hover:bg-brand-700 transition-all">Plan with AI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="temples" class="bg-brand-50 dark:bg-slate-900/50 py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-black mb-12">Spiritual Bookings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex flex-col md:flex-row bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all">
+                    <img src="https://www.mystreal.com/_next/image/?url=%2Ftemple%2Ftirupati-temple%2Ftirupati-devastanam.webp&w=1920&q=75" class="md:w-48 object-cover" alt="Tirupati">
+                    <div class="p-8 flex-1">
+                        <div class="flex justify-between mb-4">
+                            <h4 class="text-xl font-bold">Tirumala Tirupati</h4>
+                            <span class="text-[10px] font-black text-danger uppercase tracking-wider">Crowd: Heavy</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-6 font-medium">Best time: Sept - March. Early morning slots available.</p>
+                        <button class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-brand-600 transition-all">Book Darshan</button>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all">
+                    <img src="https://backpackclan.com/wp-content/uploads/2025/06/vaishnodevi1.jpeg" class="md:w-48 object-cover" alt="Vaishno Devi">
+                    <div class="p-8 flex-1">
+                        <div class="flex justify-between mb-4">
+                            <h4 class="text-xl font-bold">Vaishno Devi</h4>
+                            <span class="text-[10px] font-black text-warning uppercase tracking-wider">Crowd: Moderate</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-6 font-medium">Helicopter slots available for Seniors. Best time: All year.</p>
+                        <button class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-brand-600 transition-all">Book Darshan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="local" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2">
+                <h3 class="text-3xl font-black mb-10">Local Experience <span class="text-brand-600 text-sm font-bold bg-brand-50 px-3 py-1 rounded-full ml-3">Verified by Locals</span></h3>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem]">
+                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+                        </div>
+                        <h5 class="font-bold mb-3">Clothing Guide</h5>
+                        <p class="text-sm text-slate-500 leading-relaxed">Varanasi: Modest ethnic wear for temples. Goa: Breathable linen & beachwear.</p>
+                    </div>
+                    <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem]">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h5 class="font-bold mb-3">Food & Culture</h5>
+                        <p class="text-sm text-slate-500 leading-relaxed">Don't miss the local Thali in Jaipur. Street food tour recommended with local guides.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 text-white p-10 rounded-[2.5rem] flex flex-col justify-between">
+                <div>
+                    <h4 class="text-2xl font-black mb-4">Local Taxi & Help</h4>
+                    <p class="text-white/60 text-sm mb-10 font-medium">Quick connect to verified local taxi unions and emergency help.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white/10 rounded-2xl">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-white/40 mb-1">Taxi Union</p>
+                                <p class="font-bold">+91 98765-43210</p>
+                            </div>
+                            <button class="bg-brand-600 p-3 rounded-xl"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-brand-600 rounded-2xl">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-white/70 mb-1">Police / SOS</p>
+                                <p class="font-bold">112</p>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-white/30 mt-6">*Emergency services are connected to local state portals.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="chatPanel" class="fixed bottom-28 right-8 w-[400px] h-[600px] bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl border border-slate-200 dark:border-slate-800 z-[60] flex flex-col overflow-hidden hidden transform origin-bottom-right transition-all scale-90 opacity-0">
+        <div class="p-6 bg-brand-600 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                    <h5 class="font-bold text-sm">Tripzzy AI Assistant</h5>
+                    <p class="text-[10px] text-white/70">Powered by AI Concierge</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="p-2 hover:bg-white/10 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        
+        <div id="chatMessages" class="flex-1 p-6 overflow-y-auto custom-scrollbar space-y-4 bg-brand-50/50 dark:bg-slate-900/50">
+            <div class="flex flex-col gap-2">
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
+                    <p class="text-xs leading-relaxed">Hello! I'm your AI travel partner. How can I help you plan your next adventure today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+                <button onclick="askAI('Safe places for solo women?')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-full hover:bg-brand-600 hover:text-white transition-all">Safe solo spots?</button>
+                <button onclick="askAI('3-day Manali budget?')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-full hover:bg-brand-600 hover:text-white transition-all">Manali Budget?</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Ask about places, safety, or routes..." class="flex-1 bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl outline-none text-xs dark:text-white">
+                <button onclick="sendChatMessage()" class="bg-brand-600 text-white p-4 rounded-2xl shadow-glow"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="toggleChat()" class="fixed bottom-8 right-8 w-16 h-16 bg-brand-600 rounded-3xl shadow-2xl flex items-center justify-center text-white z-[70] hover:scale-110 active:scale-95 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <footer class="bg-slate-900 text-white mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
+        
+        <!-- Brand -->
+        <div>
+            <h3 class="text-2xl font-extrabold mb-4">Tripzzy<span class="text-brand-600 italic">AI</span></h3>
+            <p class="text-sm text-white/60 leading-relaxed">
+                Your smart AI travel companion for planning safe, personalized, and memorable journeys.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h4 class="font-bold mb-4 text-sm uppercase tracking-widest text-white/70">Explore</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li><a href="#destinations" class="hover:text-white">Destinations</a></li>
+                <li><a href="#temples" class="hover:text-white">Spiritual Trips</a></li>
+                <li><a href="#local" class="hover:text-white">Local Guides</a></li>
+            </ul>
+        </div>
+
+        <!-- Features -->
+        <div>
+            <h4 class="font-bold mb-4 text-sm uppercase tracking-widest text-white/70">Features</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li>AI Itinerary Planner</li>
+                <li>Women Safety Filter</li>
+                <li>Queue Tracking System</li>
+                <li>Senior-Friendly Mode</li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+            <h4 class="font-bold mb-4 text-sm uppercase tracking-widest text-white/70">Contact</h4>
+            <p class="text-sm text-white/60 mb-2">📞 +91 98765-43210</p>
+            <p class="text-sm text-white/60 mb-4">📧 support@tripzzyai.com</p>
+            
+            <div class="flex gap-3">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-brand-600 cursor-pointer transition">
+                    🌐
+                </div>
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-brand-600 cursor-pointer transition">
+                    📸
+                </div>
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-brand-600 cursor-pointer transition">
+                    🐦
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/10 text-center py-6 text-sm text-white/50">
+        © 2026 Tripzzy AI. All rights reserved. | Designed by Shreya Maheshwari & Sanskar Chouksey
+    </div>
+</footer>
+
+    <script>
+    // ================= STATE =================
+    const state = {
+        dark: localStorage.getItem('theme') === 'dark',
+        seniorMode: false,
+        filters: {
+            type: '',
+            budget: '',
+            safety: '',
+            crowd: ''
+        },
+        userPreferences: {}
+    };
+async function generateAIResponse(data) {
+    const res = await fetch("http://127.0.0.1:8000/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    return result.response;
+}
+    // ================= THEME =================
+  async function handleAIResponse(userText) {
+    const messages = document.getElementById('chatMessages');
+    const typing = messages.lastElementChild;
+
+    try {
+        const aiText = await generateAIResponse({
+            ...state.userPreferences,
+            query: userText,
+            destination: state.userPreferences.destination || "India"
+        });
+
+        console.log("AI RAW:", aiText); // debug
+
+        let data;
+        try {
+            const jsonMatch = aiText.match(/\{[\s\S]*\}/);
+            data = JSON.parse(jsonMatch[0]);
+        } catch (e) {
+            console.error("JSON parse error", e);
+            typing.remove();
+            return;
+        }
+
+        typing.remove();
+        renderAIResponse(data);
+
+    } catch (err) {
+        console.error("AI error:", err);
+        typing.remove();
+    }
+}
+const themeToggle = document.getElementById('themeToggle');
+    function applyTheme() {
+        document.documentElement.classList.toggle('dark', state.dark);
+        localStorage.setItem('theme', state.dark ? 'dark' : 'light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        state.dark = !state.dark;
+        applyTheme();
+    });
+
+    applyTheme();
+   function renderAIResponse(data) {
+  const messages = document.getElementById('chatMessages');
+
+  let html = `
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow">
+
+      <h4 class="font-bold text-sm mb-2 text-brand-600">Itinerary</h4>
+      ${(data.itinerary || []).map(day => `
+        <div class="mb-2 text-xs">
+          <strong>${day.day}:</strong> ${day.plan}
+        </div>
+      `).join('')}
+
+      <h4 class="font-bold text-sm mt-3 mb-2 text-brand-600">Hidden Places</h4>
+      <ul class="text-xs list-disc ml-4">
+        ${(data.hidden_places || []).map(p => `<li>${p}</li>`).join('')}
+      </ul>
+
+      <h4 class="font-bold text-sm mt-3 mb-2 text-brand-600">Food</h4>
+      <ul class="text-xs list-disc ml-4">
+        ${(data.food || []).map(f => `<li>${f}</li>`).join('')}
+      </ul>
+
+      <h4 class="font-bold text-sm mt-3 mb-2 text-brand-600">Safety Tips</h4>
+      <ul class="text-xs list-disc ml-4">
+        ${(data.safety_tips || []).map(t => `<li>${t}</li>`).join('')}
+      </ul>
+
+    </div>
+  `;
+
+  const aiMsg = document.createElement('div');
+  aiMsg.innerHTML = html;
+  messages.appendChild(aiMsg);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+    // ================= CHAT =================
+    function toggleChat() {
+        const panel = document.getElementById('chatPanel');
+        const isOpen = !panel.classList.contains('hidden');
+
+        if (isOpen) {
+            panel.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => panel.classList.add('hidden'), 200);
+        } else {
+            panel.classList.remove('hidden');
+            setTimeout(() => panel.classList.remove('scale-90', 'opacity-0'), 10);
+        }
+    }
+
+    function detectDestination(text) {
+  const places = ["indore", "goa", "jaipur", "delhi", "manali", "varanasi", "kerala"];
+
+  text = text.toLowerCase();
+
+  for (let place of places) {
+    if (text.includes(place)) {
+      return place.charAt(0).toUpperCase() + place.slice(1);
+    }
+  }
+
+  return "";
+}
+
+    function openAIChat(msg, destination = "") {
+        toggleChat();
+        updateUserPreferences(destination);
+        askAI(msg);
+    }
+
+    function askAI(msg) {
+        document.getElementById('chatInput').value = msg;
+        sendChatMessage();
+    }
+
+    // ================= USER PREFERENCES =================
+    function updateUserPreferences(destination = "") {
+        state.userPreferences = {
+            destination: destination,
+            travelType: state.filters.type,
+            budget: state.filters.budget,
+            safety: state.filters.safety,
+            crowd: state.filters.crowd,
+            senior: state.seniorMode
+        };
+    }
+
+    function buildPrompt(data, userText) {
+        return `
+        User request: ${userText}
+
+        Preferences:
+        Destination: ${data.destination || "Not specified"}
+        Travel Type: ${data.travelType || "Any"}
+        Budget: ${data.budget || "Flexible"}
+        Safety: ${data.safety || "Normal"}
+        Crowd: ${data.crowd || "Any"}
+        Senior Friendly: ${data.senior ? "Yes" : "No"}
+
+        Give:
+        - Short itinerary
+        - Hidden places
+        - Food suggestions
+        - Safety tips
+        `;
+    }
+
+    // ================= CHAT LOGIC =================
+   function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const messages = document.getElementById('chatMessages');
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    // ✅ Detect destination from user text
+    const detectedDestination = detectDestination(text);
+
+    // ✅ Update preferences properly
+    updateUserPreferences(detectedDestination || state.userPreferences.destination);
+
+    // USER MESSAGE
+    const uMsg = document.createElement('div');
+    uMsg.className = "flex justify-end";
+    uMsg.innerHTML = `
+        <div class="bg-brand-600 text-white p-4 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] text-xs">
+            ${text}
+        </div>`;
+    messages.appendChild(uMsg);
+
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // TYPING
+    const typing = document.createElement('div');
+    typing.innerHTML = `
+        <div class="bg-slate-200 dark:bg-slate-800 p-4 rounded-2xl w-16 flex gap-1 justify-center animate-pulse">
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+        </div>`;
+    messages.appendChild(typing);
+
+    // ✅ Call AI
+    handleAIResponse(text);
+}
+
+    // ================= ELDERLY MODE =================
+    document.getElementById('elderlyToggle').addEventListener('change', (e) => {
+        state.seniorMode = e.target.checked;
+
+        if (state.seniorMode) {
+            const banner = document.createElement('div');
+            banner.className = "fixed top-24 left-1/2 -translate-x-1/2 bg-indigo-600 text-white px-6 py-3 rounded-full text-xs font-bold z-[100]";
+            banner.innerText = "Comfort Mode Active";
+            document.body.appendChild(banner);
+            setTimeout(() => banner.remove(), 2500);
+        }
+    });
+</script>
+</body>
+</html>
